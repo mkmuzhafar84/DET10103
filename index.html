@@ -127,7 +127,10 @@
               <div class="ct-label">📌 Topik Semasa</div>
               <h3 id="current-topic-title">—</h3>
               <p id="current-topic-desc">—</p>
-              <a href="modules.html" class="btn btn-primary">Teruskan Belajar →</a>
+              <div class="current-topic-actions">
+                <a href="modules.html" class="btn btn-primary">Teruskan Belajar →</a>
+                <button class="btn btn-exercise" onclick="openExerciseModal()" id="btn-exercise">✏️ Latihan</button>
+              </div>
             </div>
 
           </div>
@@ -182,8 +185,28 @@
 
   <!-- FOOTER -->
   <footer class="site-footer container">
-    Dashboard Electrical Circuit 1 · DET10103 &nbsp;·&nbsp; Semester 1, 2026/2027
+    Dashboard Electrical Circuit 1 · DET10103 &nbsp;·&nbsp; Semester 2, 2026/2027
   </footer>
+
+  <!-- MODAL LATIHAN -->
+  <div class="modal-overlay" id="exercise-overlay" role="dialog" aria-modal="true" aria-labelledby="exercise-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-week-label" id="exercise-topic-label"></div>
+          <h2 id="exercise-title">✏️ Latihan &amp; Soalan</h2>
+        </div>
+        <button class="modal-close" id="exercise-close-btn" aria-label="Tutup" onclick="closeExerciseModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;" id="exercise-desc"></p>
+        <div id="exercise-list"></div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeExerciseModal()">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="data/topics.js"></script>
   <script src="js/storage.js"></script>
