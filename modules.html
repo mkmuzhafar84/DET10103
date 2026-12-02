@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Pembelajaran — EC1 Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <span class="icon">⚡</span>
+        <span>EC1 Dashboard</span>
+      </div>
+      <nav class="navbar-nav">
+        <a href="index.html" class="nav-link">🏠 Utama</a>
+        <a href="modules.html" class="nav-link active">📚 Modul</a>
+        <a href="dashboard.html" class="nav-link">📁 Bahan</a>
+      </nav>
+      <div class="navbar-student" id="navbar-student" style="display:none;">
+        <span class="student-name" id="navbar-nama"></span>
+        <span class="student-matrik" id="navbar-matrik"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="container">
+      <div>
+        <h1>📚 Modul Pembelajaran</h1>
+        <p>Electrical Circuit 1 — Klik topik untuk lihat nota dan bahan pembelajaran</p>
+      </div>
+      <div class="header-badge" aria-label="Peratusan selesai">
+        <div class="value" id="modules-pct">—</div>
+        <div class="label">Selesai</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div class="filter-bar-inner">
+      <button class="btn btn-primary filter-btn" data-filter="all"    onclick="filterTopics('all')">Semua</button>
+      <button class="btn btn-secondary filter-btn" data-filter="done"   onclick="filterTopics('done')">✅ Selesai</button>
+      <button class="btn btn-secondary filter-btn" data-filter="active" onclick="filterTopics('active')">🔄 Aktif</button>
+      <button class="btn btn-secondary filter-btn" data-filter="locked" onclick="filterTopics('locked')">🔒 Belum Buka</button>
+    </div>
+  </div>
+
+  <!-- TOPIC GRID -->
+  <main>
+    <div class="topic-grid" id="topic-grid">
+      <!-- Dijana oleh modules.js -->
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer container">
+    Dashboard Electrical Circuit 1 · DET10103 &nbsp;·&nbsp; Semester 1, 2026/2027
+  </footer>
+
+  <!-- MODAL DETAIL TOPIK -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-week-label">
+            <span id="modal-chapter"></span>
+            <span id="modal-week"></span>
+          </div>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button class="modal-close" id="modal-close-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;" id="modal-desc"></p>
+
+        <div class="nota-box" id="modal-nota"></div>
+
+        <div class="key-points">
+          <div class="key-points-heading">🔑 Perkara Penting</div>
+          <ul id="modal-keypoints-list"></ul>
+        </div>
+
+        <!-- Bahan Pembelajaran -->
+        <div class="modal-section">
+          <div class="modal-section-heading">📂 Bahan Pembelajaran</div>
+          <div class="bahan-grid" id="modal-bahans"></div>
+        </div>
+
+        <!-- Makmal -->
+        <div class="modal-section">
+          <div class="modal-section-heading">🧪 Makmal & Labsheet</div>
+          <div class="bahan-grid" id="modal-labs"></div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary" id="modal-video-btn">🎬 Tonton Video</a>
+          <button class="btn btn-secondary" id="modal-close-btn2">Tutup</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="data/topics.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/modules.js"></script>
+</body>
+</html>

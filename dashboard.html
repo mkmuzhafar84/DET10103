@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahan Pembelajaran — DET10103</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- Tambahan khusus halaman dashboard bahan ---- */
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+      padding: 28px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .folder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: fadeInUp 0.3s ease both;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .folder-card-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .folder-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .folder-card-header h3 {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      flex: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .folder-count {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: var(--surface2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .folder-files {
+      padding: 10px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .file-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      color: var(--text);
+      text-decoration: none;
+      transition: background var(--transition), color var(--transition);
+      line-height: 1.35;
+    }
+
+    .file-link:hover {
+      background: var(--surface2);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .file-ext {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .ext-pdf  { background: #fee2e2; color: #b91c1c; }
+    .ext-png  { background: #dbeafe; color: #1d4ed8; }
+    .ext-jpg  { background: #d1fae5; color: #065f46; }
+    .ext-docx { background: #ede9fe; color: #6d28d9; }
+
+    .folder-subfolder {
+      margin: 6px 8px 0;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .subfolder-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      padding: 6px 10px 4px;
+    }
+
+    .folder-card:nth-child(1) { animation-delay: .03s; }
+    .folder-card:nth-child(2) { animation-delay: .06s; }
+    .folder-card:nth-child(3) { animation-delay: .09s; }
+    .folder-card:nth-child(4) { animation-delay: .12s; }
+    .folder-card:nth-child(5) { animation-delay: .15s; }
+    .folder-card:nth-child(6) { animation-delay: .18s; }
+    .folder-card:nth-child(7) { animation-delay: .21s; }
+    .folder-card:nth-child(8) { animation-delay: .24s; }
+    .folder-card:nth-child(9) { animation-delay: .27s; }
+
+    /* color themes per folder */
+    .fi-note    { background: #dbeafe; }
+    .fi-intro   { background: #d1fae5; }
+    .fi-lab     { background: #fef3c7; }
+    .fi-exam    { background: #fee2e2; }
+    .fi-ex      { background: #ede9fe; }
+    .fi-hot     { background: #ffedd5; }
+    .fi-simple  { background: #f0fdf4; }
+    .fi-padat   { background: #faf5ff; }
+    .fi-misc    { background: #f3f4f6; }
+
+    @media (max-width: 600px) {
+      .folder-grid { padding: 16px; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <span class="icon">⚡</span>
+        <span>EC1 Dashboard</span>
+      </div>
+      <nav class="navbar-nav">
+        <a href="index.html" class="nav-link">🏠 Utama</a>
+        <a href="modules.html" class="nav-link">📚 Modul</a>
+        <a href="dashboard.html" class="nav-link active">📁 Bahan</a>
+      </nav>
+      <div class="navbar-student" id="navbar-student" style="display:none;">
+        <span class="student-name" id="navbar-nama"></span>
+        <span class="student-matrik" id="navbar-matrik"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="container">
+      <div>
+        <h1>📁 Bahan Pembelajaran DET10103</h1>
+        <p>Semua bahan disusun mengikut folder — klik fail untuk buka terus</p>
+      </div>
+      <div class="header-badge" aria-label="Jumlah fail">
+        <div class="value">9</div>
+        <div class="label">Folder</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FOLDER GRID -->
+  <main>
+    <div class="folder-grid">
+
+      <!-- 1. Nota Rasmi -->
+      <div class="folder-card">
+        <div class="folder-card-header">
+          <div class="folder-icon fi-note">📄</div>
+          <h3>Nota Rasmi</h3>
+          <span class="folder-count">6 fail</span>
+        </div>
+        <div class="folder-files">
+          <a href="Bahan-bahan DET10103/Note/PENGESAHAN NOTA.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> PENGESAHAN NOTA
+          </a>
+          <a href="Bahan-bahan DET10103/Note/TOPIC 1 .pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Topik 1 — Pengenalan Litar Elektrik
+          </a>
+          <a href="Bahan-bahan DET10103/Note/TOPIC 2.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Topik 2 — DC Equivalent & Network Theorems
+          </a>
+          <a href="Bahan-bahan DET10103/Note/TOPIC 2 (THEVENIN).pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Topik 2 — Thevenin's Theorem
+          </a>
+          <a href="Bahan-bahan DET10103/Note/TOPIC 2 (NORTON).pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Topik 2 — Norton's Theorem
+          </a>
+          <a href="Bahan-bahan DET10103/Note/TOPIC 3.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Topik 3 — Kapasitor & Kapasitans
+          </a>
+          <a href="Bahan-bahan DET10103/Note/TOPIC 4.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Topik 4 — Induktor & Induktans
+          </a>
+          <a href="Bahan-bahan DET10103/Note/TOPIC 5.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Topik 5 — Litar Magnet & Aruhan EM
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Pengenalan -->
+      <div class="folder-card">
+        <div class="folder-card-header">
+          <div class="folder-icon fi-intro">🎓</div>
+          <h3>Pengenalan ke DET10103</h3>
+          <span class="folder-count">11 fail</span>
+        </div>
+        <div class="folder-files">
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/01. Introduction to Electrical Circuit.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Pengenalan Litar Elektrik
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/02. Resistor Colouring Code.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Kod Warna Perintang (EN)
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/03. Kod Warna Perintang.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Kod Warna Perintang (BM)
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/04. How to use a Multimeter.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Cara Guna Multimeter
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/05. Resistor Connections.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Sambungan Perintang
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/06. Capacitor Connections.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Sambungan Kapasitor
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/07. Inductor Connections.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Sambungan Induktor
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/08. Comparison Between Serial and Parallel Connection.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Perbandingan Siri &amp; Selari
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/09. SI Prefix.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Awalan SI (Prefix)
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/10. prefixes.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Jadual Awalan SI
+          </a>
+          <a href="Bahan-bahan DET10103/Introduction to DET10103/11. How to use Breadboard.jpg" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-jpg">JPG</span> Cara Guna Breadboard
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Makmal -->
+      <div class="folder-card">
+        <div class="folder-card-header">
+          <div class="folder-icon fi-lab">🧪</div>
+          <h3>Makmal 2026 (FULL)</h3>
+          <span class="folder-count">14+ fail</span>
+        </div>
+        <div class="folder-files">
+          <div class="folder-subfolder">
+            <div class="subfolder-label">📋 Sebelum Masuk Lab</div>
+            <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Before Do a Laboratory/1. Resistor Colour Code.pdf" class="file-link" target="_blank" rel="noopener">
+              <span class="file-ext ext-pdf">PDF</span> Kod Warna Perintang (Lab)
+            </a>
+            <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Before Do a Laboratory/2. How to Use A Protoboard.pdf" class="file-link" target="_blank" rel="noopener">
+              <span class="file-ext ext-pdf">PDF</span> Cara Guna Protoboard
+            </a>
+          </div>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Labsheet 1 2026.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Labsheet 1 (2026)
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Labsheet 2 2026.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Labsheet 2 (2026)
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Labsheet 3 2026.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Labsheet 3 (2026)
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Labsheet 4 2026.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Labsheet 4 (2026)
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Labsheet 5 2026.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Labsheet 5 (2026)
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Labsheet 6 2026.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Labsheet 6 (2026)
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Rubric Laboratory.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Rubrik Penilaian Makmal
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 1 Guide.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 1 Guide
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 2 Guide.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 2 Guide
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 3 Guide.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 3 Guide
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 4 Guide.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 4 Guide
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 4 Guide (BM).png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 4 Guide (BM)
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 4 Guide 2.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 4 Guide 2
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 5 Guide.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 5 Guide
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 5 Guide (BM).png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 5 Guide (BM)
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 5 Guide 2.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 5 Guide 2
+          </a>
+          <a href="Bahan-bahan DET10103/Laboratory 2026 (FULL)/Lab 6 Guide.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Lab 6 Guide
+          </a>
+        </div>
+      </div>
+
+      <!-- 4. Koleksi Final Exam -->
+      <div class="folder-card">
+        <div class="folder-card-header">
+          <div class="folder-icon fi-exam">📝</div>
+          <h3>Koleksi Peperiksaan Akhir</h3>
+          <span class="folder-count">7 fail</span>
+        </div>
+        <div class="folder-files">
+          <a href="Bahan-bahan DET10103/Final Exam Collection/Final Question Chapter 1.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Soalan Final — Bab 1
+          </a>
+          <a href="Bahan-bahan DET10103/Final Exam Collection/Final Question Chapter 2.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Soalan Final — Bab 2
+          </a>
+          <a href="Bahan-bahan DET10103/Final Exam Collection/Sesi 1 2023_2024 (Kod lama).pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Peperiksaan Sesi 1, 2023/2024 (Kod Lama)
+          </a>
+          <a href="Bahan-bahan DET10103/Final Exam Collection/Sesi 1 2024_2025.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Peperiksaan Sesi 1, 2024/2025
+          </a>
+          <a href="Bahan-bahan DET10103/Final Exam Collection/Sesi 2 2024_2025.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Peperiksaan Sesi 2, 2024/2025
+          </a>
+          <a href="Bahan-bahan DET10103/Final Exam Collection/Sesi 1 2025_2026.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Peperiksaan Sesi 1, 2025/2026
+          </a>
+          <a href="Bahan-bahan DET10103/Final Exam Collection/Sesi 2 2025_2026.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Peperiksaan Sesi 2, 2025/2026
+          </a>
+        </div>
+      </div>
+
+      <!-- 5. Latihan -->
+      <div class="folder-card">
+        <div class="folder-card-header">
+          <div class="folder-icon fi-ex">✏️</div>
+          <h3>Latihan &amp; Contoh Soalan</h3>
+          <span class="folder-count">6 fail</span>
+        </div>
+        <div class="folder-files">
+          <a href="Bahan-bahan DET10103/Exercise to Success/EXERCISE_RESISTOR CONNECTION.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Latihan: Sambungan Perintang
+          </a>
+          <a href="Bahan-bahan DET10103/Exercise to Success/EXERCISE_ KIRCHOFF LAW.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Latihan: Hukum Kirchhoff
+          </a>
+          <a href="Bahan-bahan DET10103/Exercise to Success/TUTORIAL TOPIC 2 _THEVENIN THEOREM.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Tutorial: Teorem Thevenin
+          </a>
+          <a href="Bahan-bahan DET10103/Exercise to Success/CONTOH SOALAN T2.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Contoh Soalan T2
+          </a>
+          <a href="Bahan-bahan DET10103/Exercise to Success/CONTOH SOALAN T3.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Contoh Soalan T3
+          </a>
+          <a href="Bahan-bahan DET10103/Exercise to Success/CONTOH SOALAN T4.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Contoh Soalan T4
+          </a>
+        </div>
+      </div>
+
+      <!-- 6. HoT Item Extra Note -->
+      <div class="folder-card">
+        <div class="folder-card-header">
+          <div class="folder-icon fi-hot">🔥</div>
+          <h3>HoT ITeM! — Extra Note</h3>
+          <span class="folder-count">8 fail</span>
+        </div>
+        <div class="folder-files">
+          <a href="Bahan-bahan DET10103/HoT ITeM!!! (Extra Note)/electrical technology - polyseries.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Electrical Technology — Polyseries
+          </a>
+          <a href="Bahan-bahan DET10103/HoT ITeM!!! (Extra Note)/unit-1-an introduction to electric circuit.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Unit 1 — Pengenalan Litar Elektrik
+          </a>
+          <a href="Bahan-bahan DET10103/HoT ITeM!!! (Extra Note)/unit-1-units-associated-with-basic-electrical-quantity.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Unit 1 — Kuantiti Asas Elektrik
+          </a>
+          <a href="Bahan-bahan DET10103/HoT ITeM!!! (Extra Note)/unit-2-cells-and-battery1.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Unit 2 — Sel &amp; Bateri
+          </a>
+          <a href="Bahan-bahan DET10103/HoT ITeM!!! (Extra Note)/unit-3-an-introduction-to-electric-circuit3.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Unit 3 — Pengenalan Litar Elektrik
+          </a>
+          <a href="Bahan-bahan DET10103/HoT ITeM!!! (Extra Note)/unit-4-dc-equivalent-circuit-and-network-theorems1.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Unit 4 — DC Equivalent &amp; Network Theorems
+          </a>
+          <a href="Bahan-bahan DET10103/HoT ITeM!!! (Extra Note)/unit-5-capacitors-capacitance2.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Unit 5 — Kapasitor &amp; Kapasitans
+          </a>
+          <a href="Bahan-bahan DET10103/HoT ITeM!!! (Extra Note)/unit-6-inductor-and-inductance.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Unit 6 — Induktor &amp; Induktans
+          </a>
+          <a href="Bahan-bahan DET10103/HoT ITeM!!! (Extra Note)/unit-7_magnetic_circuit.pdf" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-pdf">PDF</span> Unit 7 — Litar Magnet
+          </a>
+        </div>
+      </div>
+
+      <!-- 7. Nota Ringkas -->
+      <div class="folder-card">
+        <div class="folder-card-header">
+          <div class="folder-icon fi-simple">🗒️</div>
+          <h3>Nota Ringkas (Simplified Note)</h3>
+          <span class="folder-count">9 fail</span>
+        </div>
+        <div class="folder-files">
+          <a href="Bahan-bahan DET10103/Simplified Note/Chapter 1.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 1 — Ringkasan
+          </a>
+          <a href="Bahan-bahan DET10103/Simplified Note/Chapter 2 (BI).png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 2 — Ringkasan (EN)
+          </a>
+          <a href="Bahan-bahan DET10103/Simplified Note/Chapter 2 Chapter 2 (BM).png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 2 — Ringkasan (BM)
+          </a>
+          <a href="Bahan-bahan DET10103/Simplified Note/Chapter 2 (Thevenin).png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 2 — Teorem Thevenin
+          </a>
+          <a href="Bahan-bahan DET10103/Simplified Note/Chapter 2 (Norton).png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 2 — Teorem Norton
+          </a>
+          <a href="Bahan-bahan DET10103/Simplified Note/Chapter 3.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 3 — Kapasitor
+          </a>
+          <a href="Bahan-bahan DET10103/Simplified Note/Chapter 4.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 4 — Induktor
+          </a>
+          <a href="Bahan-bahan DET10103/Simplified Note/Chapter 5.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 5 — Litar Magnet
+          </a>
+          <a href="Bahan-bahan DET10103/Simplified Note/Chapter 5 - Formula.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 5 — Formula
+          </a>
+        </div>
+      </div>
+
+      <!-- 8. Nota Padat -->
+      <div class="folder-card">
+        <div class="folder-card-header">
+          <div class="folder-icon fi-padat">📌</div>
+          <h3>_NoTa PaDaT_ — Ulangkaji</h3>
+          <span class="folder-count">5 fail</span>
+        </div>
+        <div class="folder-files">
+          <a href="Bahan-bahan DET10103/_NoTa PaDaT_/1. Chapter 1 Revision.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 1 — Ulangkaji (1)
+          </a>
+          <a href="Bahan-bahan DET10103/_NoTa PaDaT_/2. Chapter 1 Revision.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 1 — Ulangkaji (2)
+          </a>
+          <a href="Bahan-bahan DET10103/_NoTa PaDaT_/3. Chapter 2 Revision.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 2 — Ulangkaji (1)
+          </a>
+          <a href="Bahan-bahan DET10103/_NoTa PaDaT_/4. Chapter 2 Revision.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 2 — Ulangkaji (2)
+          </a>
+          <a href="Bahan-bahan DET10103/_NoTa PaDaT_/5. Chapter 3 Revision.png" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-png">PNG</span> Bab 3 — Ulangkaji
+          </a>
+        </div>
+      </div>
+
+      <!-- 9. Lain-lain -->
+      <div class="folder-card">
+        <div class="folder-card-header">
+          <div class="folder-icon fi-misc">📎</div>
+          <h3>Bahan Tambahan</h3>
+          <span class="folder-count">1 fail</span>
+        </div>
+        <div class="folder-files">
+          <a href="Bahan-bahan DET10103/Rise & Decay of current in Capacitor and Inductor.docx" class="file-link" target="_blank" rel="noopener">
+            <span class="file-ext ext-docx">DOCX</span> Rise &amp; Decay of Current in Capacitor and Inductor
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer container">
+    Dashboard Electrical Circuit 1 · DET10103 &nbsp;·&nbsp; Semester 1, 2026/2027
+  </footer>
+
+  <script src="data/topics.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>
